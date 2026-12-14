@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>作業八｜顏久勻 Angelina 的個人網站誕生記 | 顏久勻 Angelina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./work-style.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="./index.html" class="nav-home">← 回到首頁</a>
+      <span class="nav-badge">Work 08 / 09</span>
+      <div class="nav-step">
+        <a href="./work07.html">← Work 07</a>
+        <a href="./work09.html">Work 09 →</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="work-hero">
+      <div class="work-tag-row">
+        <span class="pill-tag bg-yellow">作業八</span><span class="pill-tag bg-blue">#UI/UX實戰</span><span class="pill-tag bg-mint">#GitHubPages</span>
+      </div>
+      <h1>顏久勻 Angelina 的個人網站誕生記</h1>
+      <p class="work-subtitle">從 UI/UX 視覺傳達原理、圓潤普普風（Soft Neo-Brutalism）到 GitHub Pages 免費上線與實戰 Debug</p>
+      <div class="action-links">
+        <a href="https://share.gemini.google/7aiNkcmioevo" target=_blank rel=noopener class="btn-link primary">🤖 查看 Gemini AI 對話連結</a>
+      </div>
+    </section>
+
+    
+    <section class="section-card">
+      <h2>🎨 1. UI/UX 視覺傳達核心原則</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>視覺傳達原理</th><th>個人網站實踐應用</th></tr></thead>
+          <tbody>
+            <tr><td><strong>視覺層級 (Visual Hierarchy)</strong></td><td>運用 Z 型動線，首頁一眼看見名字與主按鈕，資訊不擁擠。</td></tr>
+            <tr><td><strong>60-30-10 配色法則</strong></td><td>60% 暖奶油白底、30% 卡片與奶油黃、10% 亮橘紅強調色，對比度 ＞ 4.5:1。</td></tr>
+            <tr><td><strong>接近性與分組原則</strong></td><td>關於我、興趣標籤、日常記錄卡片皆有清晰間隔與圓角外框。</td></tr>
+            <tr><td><strong>狀態回饋 (Affordance)</strong></td><td>全圓膠囊按鈕、粗黑框線與硬陰影，懸停有彈跳及下壓軟糖動畫。</td></tr>
+            <tr><td><strong>一致性與 RWD 規格</strong></td><td>統一 24px 大圓角、16:9 封面比例、內文不小於 16px、行高 1.7 倍。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. GitHub Pages 部署與「雙重副檔名」Debug 實戰</h3>
+      <ul>
+        <li><strong>專案結構：</strong>建立公開 Repository（<code>angelina-web</code>），上傳 <code>index.html</code> 與插畫圖檔，並在 <code>Settings → Pages</code> 選擇 <code>main / (root)</code> 生成免費網址。</li>
+        <li><strong>踩坑紀錄：</strong>圖片上傳後曾出現空白黃圈，追查後發現電腦預設隱藏副檔名，改名時不小心存成 <code>avatar.jpg.png</code>、<code>cover1.jpg.png</code>！最後透過修正副檔名與路徑順利排除，也更理解網頁檔案的運作邏輯。</li>
+      </ul>
+    </section>
+
+    <section class="section-card">
+      <h2>🖼️ 對話重點圖卡</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('./assets/work08_card.png')">
+          <img src="./assets/work08_card.png" alt="個人網站誕生記圖卡">
+          <div class="gallery-caption">點擊放大：個人網站誕生記 6 步驟實戰圖卡</div>
+        </div>
+      </div>
+    </section>
+    
+
+    <section class="reflection-card">
+      <h2>💭 心得反思</h2>
+      
+      <p>這次從零開始打造個人網站的過程，對我來說是一場非常紮實的「視覺傳達跨界 UI/UX」實戰體驗。一開始我對網頁設計其實有點陌生，但透過討論，我才真正理解平面設計與網頁設計最大的不同：平面是靜態的觀看，而網頁是動態的互動。美感不再只是為了好看，更是為了透過 Z 型視覺動線、60-30-10 配色法則、8px 網格與按鈕的按壓回饋，去降低訪客的認知負荷。</p>
+      <p>把大頭照、封面圖、膠囊按鈕和波浪分隔線全都統一在「圓潤普普風」設計語彙裡時，整個網站的「個人小宇宙」氛圍瞬間就出來了。雖然中途遇到「雙重副檔名」的烏龍小插曲，但親手修改程式碼、按下重新整理、看著網站真正上線的那一刻，真的很有成就感！</p>
+    
+    </section>
+
+    <nav class="bottom-nav">
+      <a href="./work07.html">← 上一份作業 (Work 07)</a>
+      <a href="./index.html" class="home-center">✦ 回到個人首頁</a>
+      <a href="./work09.html">下一份作業 (Work 09) →</a>
+    </nav>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event, true)">✕</button>
+    <img id="lightboxImg" src="" alt="放大預覽" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox(event, force = false) {
+      if (force || event.target.id === 'lightbox') {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>

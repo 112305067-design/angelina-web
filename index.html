@@ -4,11 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>顏久勻 Angelina | 個人小宇宙</title>
-  <!-- 引入圓潤可愛的 Google Fonts 字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
-  
+
   <style>
     /* ================= 1. 色彩與視覺變數 (60-30-10 原則) ================= */
     :root {
@@ -21,7 +20,7 @@
       --pastel-purple: #E2CFEA;  /* 輔助香芋紫 */
       --accent-orange: #FF6B4A;  /* 10% 高對比強調色 */
       --ink-dark: #1E1E1E;       /* 深炭黑文字與框線 */
-      
+
       --border-thick: 2.5px solid var(--ink-dark);
       --shadow-hard: 4px 4px 0px var(--ink-dark);
       --shadow-hard-lg: 6px 6px 0px var(--ink-dark);
@@ -29,7 +28,6 @@
       --radius-pill: 999px;
     }
 
-    /* ================= 2. 基礎排版與 8px 網格系統 ================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -52,12 +50,12 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* ================= 3. 懸浮膠囊導覽列 ================= */
+    /* ================= 2. 懸浮膠囊導覽列 ================= */
     header {
       position: sticky;
       top: 16px;
@@ -67,17 +65,18 @@
     }
 
     .navbar {
-      max-width: 928px;
+      max-width: 950px;
       margin: 0 auto;
       background: var(--card-white);
       border: var(--border-thick);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-hard);
-      padding: 12px 24px;
+      padding: 10px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -87,21 +86,24 @@
       color: var(--ink-dark);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 18px;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
       color: var(--ink-dark);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       transition: color 0.2s;
+      white-space: nowrap;
     }
 
     .nav-links a:hover {
@@ -112,10 +114,10 @@
       background: var(--butter-yellow);
       border: var(--border-thick);
       border-radius: var(--radius-pill);
-      padding: 6px 16px;
+      padding: 6px 14px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink-dark);
       cursor: pointer;
       box-shadow: 2px 2px 0px var(--ink-dark);
@@ -127,14 +129,9 @@
       box-shadow: 3px 3px 0px var(--ink-dark);
     }
 
-    .lang-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px var(--ink-dark);
-    }
-
-    /* ================= 4. 首頁主視覺 (Hero Section) ================= */
+    /* ================= 3. 首頁主視覺 (Hero Section) ================= */
     .hero {
-      padding: 64px 0 48px;
+      padding: 56px 0 40px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
@@ -164,16 +161,22 @@
     }
 
     .hero-subtitle {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: #4A4A4A;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .hero-desc {
       font-size: 16px;
-      margin-bottom: 32px;
-      max-width: 460px;
+      margin-bottom: 28px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .btn-primary {
@@ -184,25 +187,35 @@
       color: #FFFFFF;
       text-decoration: none;
       font-weight: 700;
-      font-size: 16px;
-      padding: 14px 28px;
+      font-size: 15.5px;
+      padding: 13px 24px;
       border: var(--border-thick);
       border-radius: var(--radius-pill);
       box-shadow: var(--shadow-hard);
       transition: transform 0.15s, box-shadow 0.15s;
     }
 
-    .btn-primary:hover {
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--butter-yellow);
+      color: var(--ink-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 13px 24px;
+      border: var(--border-thick);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-hard);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
       transform: translate(-2px, -2px);
       box-shadow: var(--shadow-hard-lg);
     }
 
-    .btn-primary:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px var(--ink-dark);
-    }
-
-    /* 右側大頭照區 */
     .hero-avatar-wrap {
       position: relative;
       display: flex;
@@ -211,8 +224,8 @@
     }
 
     .avatar-frame {
-      width: 250px;
-      height: 250px;
+      width: 255px;
+      height: 255px;
       background: var(--butter-yellow);
       border: var(--border-thick);
       border-radius: 44% 56% 48% 52% / 52% 46% 54% 48%;
@@ -221,7 +234,6 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
     }
 
     .avatar-frame img {
@@ -254,29 +266,41 @@
       background-position: center;
     }
 
-    /* ================= 5. 關於我區塊 ================= */
+    /* ================= 4. 共用區塊標題 ================= */
+    .section-block {
+      margin-bottom: 68px;
+      scroll-margin-top: 90px;
+    }
+
     .section-title {
       font-size: 28px;
       font-weight: 900;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
+    .section-subtitle {
+      font-size: 15.5px;
+      color: #555;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    /* ================= 5. 關於我區塊 ================= */
     .about-card {
       background: var(--butter-yellow);
       border: var(--border-thick);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-hard-lg);
       padding: 32px;
-      margin-bottom: 64px;
     }
 
     .about-text {
       font-size: 16px;
-      margin-bottom: 24px;
-      max-width: 720px;
+      margin-bottom: 22px;
+      max-width: 760px;
     }
 
     .tags-wrap {
@@ -296,14 +320,285 @@
     .tag-pink { background: var(--pastel-pink); }
     .tag-mint { background: var(--pastel-mint); }
     .tag-blue { background: var(--pastel-blue); }
+    .tag-purple { background: var(--pastel-purple); }
     .tag-white { background: var(--card-white); }
 
-    /* ================= 6. 日常記錄卡片 (16:9 比例) ================= */
+    /* ================= 6. 專長與經歷區塊 ================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--card-white);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard-lg);
+      padding: 26px;
+      transition: transform 0.18s;
+    }
+
+    .skill-card:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .skill-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: var(--border-thick);
+      font-size: 24px;
+      margin-bottom: 14px;
+      box-shadow: 2px 2px 0px var(--ink-dark);
+    }
+
+    .skill-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 15px;
+      color: #444;
+    }
+
+    /* ================= 7. 與 AI 共學 (作業 1~8 + 期末) ================= */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .work-card {
+      background: var(--card-white);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .work-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0px var(--ink-dark);
+    }
+
+    .work-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .work-num {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 12px;
+      border: 2px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      box-shadow: 2px 2px 0px var(--ink-dark);
+    }
+
+    .work-cat {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #555;
+    }
+
+    .work-card h3 {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .work-card p {
+      font-size: 14px;
+      color: #4A4A4A;
+      flex-grow: 1;
+      margin-bottom: 16px;
+    }
+
+    .work-link-pill {
+      align-self: flex-start;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 2px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      transition: background 0.15s;
+    }
+
+    .work-card:hover .work-link-pill {
+      background: var(--butter-yellow);
+    }
+
+    /* ================= 8. 活動桌曆展示區 ================= */
+    .calendar-showcase {
+      background: var(--card-white);
+      border: var(--border-thick);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-hard-lg);
+      padding: 28px;
+    }
+
+    .cal-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .cal-pill {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border: 2px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      background: var(--bg-cream);
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink-dark);
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .cal-pill:hover {
+      background: var(--pastel-blue);
+      transform: translate(-1px, -1px);
+    }
+
+    .cal-pill.active {
+      background: var(--accent-orange);
+      color: #fff;
+    }
+
+    .cal-stage {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--bg-cream);
+      border: var(--border-thick);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .cal-preview-box {
+      border: var(--border-thick);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 3px 3px 0px var(--ink-dark);
+      cursor: zoom-in;
+    }
+
+    .cal-preview-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cal-info h3 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .cal-country {
+      display: inline-block;
+      background: var(--butter-yellow);
+      border: 2px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      padding: 2px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cal-trivia {
+      font-size: 14.5px;
+      padding-left: 18px;
+      margin-bottom: 18px;
+    }
+
+    .cal-trivia li {
+      margin-bottom: 6px;
+    }
+
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cal-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border: 2px solid var(--ink-dark);
+      border-radius: var(--radius-pill);
+      background: var(--card-white);
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--ink-dark);
+      text-decoration: none;
+      color: var(--ink-dark);
+    }
+
+    .cal-btn:hover {
+      background: var(--pastel-mint);
+    }
+
+    .cal-thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .cal-thumb {
+      border: 2px solid var(--ink-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.15s, transform 0.15s;
+      background: #fff;
+    }
+
+    .cal-thumb:hover, .cal-thumb.active {
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 3px 3px 0px var(--ink-dark);
+    }
+
+    .cal-thumb.active {
+      border-color: var(--accent-orange);
+      border-width: 3px;
+    }
+
+    .cal-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ================= 9. 日常記錄卡片 (16:9 比例) ================= */
     .logs-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 32px;
-      margin-bottom: 80px;
+      gap: 28px;
     }
 
     .log-card {
@@ -327,7 +622,6 @@
       aspect-ratio: 16 / 9;
       border-bottom: var(--border-thick);
       overflow: hidden;
-      position: relative;
       background: #EAEAEA;
     }
 
@@ -362,7 +656,7 @@
     }
 
     .card-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       margin-bottom: 8px;
     }
@@ -394,7 +688,7 @@
       transform: translate(-1px, -1px);
     }
 
-    /* ================= 7. 頁尾聯絡區塊 ================= */
+    /* ================= 10. 頁尾聯絡區塊 ================= */
     footer {
       background: var(--card-white);
       border-top: var(--border-thick);
@@ -433,11 +727,11 @@
       font-weight: 500;
     }
 
-    /* ================= 8. 彈出詳細視窗 (Modal) ================= */
+    /* ================= 11. 彈出視窗 (Modal & Lightbox) ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(30, 30, 30, 0.5);
+      background: rgba(30, 30, 30, 0.55);
       display: none;
       justify-content: center;
       align-items: center;
@@ -473,16 +767,36 @@
       cursor: pointer;
     }
 
-    /* ================= 9. 手機版響應式設計 ================= */
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border: 3px solid #fff;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+
+    /* ================= 12. 手機版響應式設計 ================= */
+    @media (max-width: 860px) {
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cal-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        padding-top: 40px;
+        padding-top: 36px;
       }
       .hero-desc {
         margin-left: auto;
         margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
       }
       .hero-avatar-wrap {
         order: -1;
@@ -490,11 +804,14 @@
       .hero h1 {
         font-size: 36px;
       }
-      .logs-grid {
+      .skills-grid, .logs-grid, .works-grid {
         grid-template-columns: 1fr;
       }
+      .nav-links {
+        gap: 10px;
+      }
       .nav-links a {
-        display: none;
+        font-size: 13px;
       }
     }
   </style>
@@ -507,6 +824,9 @@
       <a href="#" class="logo">✦ Angelina</a>
       <div class="nav-links">
         <a href="#about" data-i18n="nav_about">關於我</a>
+        <a href="#skills" data-i18n="nav_skills">專長經歷</a>
+        <a href="#ai-learning" data-i18n="nav_ai">與AI共學</a>
+        <a href="#calendar" data-i18n="nav_cal">活動桌曆</a>
         <a href="#logs" data-i18n="nav_logs">日常記錄</a>
         <button id="langToggle" class="lang-btn">EN / 中</button>
       </div>
@@ -519,11 +839,14 @@
       <div>
         <div class="hero-badge" data-i18n="hero_badge">✨ 歡迎來到我的小宇宙</div>
         <h1>顏久勻 Angelina</h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">一個大學生</p>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">政大企管 × 廣告｜視覺傳達設計作品集</p>
         <p class="hero-desc" data-i18n="hero_desc">
-          這裡是記錄我大學生活、靈感碎片與各種好玩嘗試的小基地！喜歡用輕鬆的方式收集日常裡閃閃發光的瞬間。
+          這裡是記錄我大學生活、視覺傳達設計課程「與 AI 共學」歷程，以及 2027 世界節日桌曆創作的小基地！喜歡用輕鬆好玩的方式把靈感變成作品。
         </p>
-        <a href="#logs" class="btn-primary" data-i18n="hero_cta">往下看我的記錄 ↓</a>
+        <div class="hero-actions">
+          <a href="#ai-learning" class="btn-primary" data-i18n="hero_cta">探索與 AI 共學 ↓</a>
+          <a href="#calendar" class="btn-secondary" data-i18n="hero_cta_cal">📅 瀏覽活動桌曆</a>
+        </div>
       </div>
 
       <div class="hero-avatar-wrap">
@@ -531,34 +854,188 @@
           <img id="heroAvatar" src="./avatar.jpg" alt="顏久勻 Angelina" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=Angelina'">
         </div>
         <span class="sticker sticker-1">⭐</span>
-        <span class="sticker sticker-2">☁️</span>
+        <span class="sticker sticker-2">🩰</span>
       </div>
     </section>
 
     <div class="wavy-divider"></div>
 
     <!-- 關於我 -->
-    <section id="about">
+    <section id="about" class="section-block">
       <h2 class="section-title" data-i18n="about_title">☁️ 關於我</h2>
       <div class="about-card">
         <p class="about-text" data-i18n="about_text">
-          哈囉！我是久勻（Angelina），目前是一位大學生。這個網站是我用來存放生活記錄與小靈感的秘密基地。平常喜歡到處走走拍照、觀察有趣的視覺設計，也喜歡記錄下生活中的各種小發現！
+          哈囉！我是顏久勻（Angelina），目前就讀國立政治大學。這個網站是我存放設計作品、學習筆記與生活靈感的秘密基地。平常喜歡跳舞、到處走走拍照、觀察有趣的品牌視覺與配色，也喜歡和 AI 一起腦力激盪！
         </p>
         <div class="tags-wrap">
-          <span class="tag tag-pink" data-i18n="tag_1">📷 隨手拍</span>
-          <span class="tag tag-mint" data-i18n="tag_2">🎨 視覺靈感</span>
-          <span class="tag tag-blue" data-i18n="tag_3">☕ 咖啡廳探店</span>
-          <span class="tag tag-white" data-i18n="tag_4">🎵 音樂日常</span>
+          <span class="tag tag-pink" data-i18n="tag_1">🩰 跳舞與芭蕾</span>
+          <span class="tag tag-mint" data-i18n="tag_2">🎨 視覺設計</span>
+          <span class="tag tag-blue" data-i18n="tag_3">📷 隨手拍</span>
+          <span class="tag tag-purple" data-i18n="tag_4">🤖 與 AI 共學</span>
+          <span class="tag tag-white" data-i18n="tag_5">☕ 咖啡廳探店</span>
         </div>
       </div>
     </section>
 
+    <!-- 專長、經歷 -->
+    <section id="skills" class="section-block">
+      <h2 class="section-title" data-i18n="skills_title">🌟 專長與經歷</h2>
+      <p class="section-subtitle" data-i18n="skills_sub">結合商業行銷、視覺設計與身體律動的多元探索</p>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="skill-icon" style="background: var(--pastel-pink);">🩰</div>
+          <h3 data-i18n="sk1_title">舞蹈與舞台表現</h3>
+          <p data-i18n="sk1_desc">熱愛跳舞與芭蕾舞韻律，透過肢體練習培養對節奏、空間構圖與動態美感的敏銳度，也成為個人海報創作《Ballet in Typography》的重要靈感。</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" style="background: var(--butter-yellow);">🎨</div>
+          <h3 data-i18n="sk2_title">視覺傳達與品牌設計</h3>
+          <p data-i18n="sk2_desc">熟悉品牌視覺 DNA 拆解、分裂互補與 60-30-10 配色法則，能運用 Canva 與 AI 工具完成海報編排、資訊圖卡與 A5 策展式桌曆設計。</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" style="background: var(--pastel-mint);">💻</div>
+          <h3 data-i18n="sk3_title">數位創作與網頁實作</h3>
+          <p data-i18n="sk3_desc">運用 HTML / CSS / JavaScript 打造圓潤普普風個人網站，並透過 GitHub Pages 部署上線，建立從平面到數位互動的跨媒介能力。</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon" style="background: var(--pastel-blue);">📊</div>
+          <h3 data-i18n="sk4_title">企管 × 廣告跨領域背景</h3>
+          <p data-i18n="sk4_desc">在政治大學修習企業管理與廣告相關課程，擅長從品牌策略、受眾心理與社群傳播角度切入，思考「好看又有效」的設計方案。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 與 AI 共學 (作業 1~8 + 期末) -->
+    <section id="ai-learning" class="section-block">
+      <h2 class="section-title" data-i18n="ai_title">🤖 與 AI 共學｜視覺傳達設計</h2>
+      <p class="section-subtitle" data-i18n="ai_sub">點擊任一張作業卡片，查看完整的 AI 對話重點整理、圖卡作品與學習心得（Work 01 ～ Work 09）</p>
+
+      <div class="works-grid">
+        <a href="./work01.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-blue);">Work 01</span>
+            <span class="work-cat">#品牌符號學</span>
+          </div>
+          <h3>弁慶の泣き処 品牌研究</h3>
+          <p>拆解日本新潟立食壽司居酒屋如何融合武將、達摩與歌舞伎隈取，創造高辨識度識別系統。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work02.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-mint);">Work 02</span>
+            <span class="work-cat">#IP聯名策略</span>
+          </div>
+          <h3>鶴茶樓 聯名視覺研究</h3>
+          <p>比較熊本、伊藤潤二、JOJO、天線寶寶等聯名案例，探討 IP Takeover 與品牌錨點設計。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work03.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-purple);">Work 03</span>
+            <span class="work-cat">#色彩與字體</span>
+          </div>
+          <h3>分裂互補 × Liquid Metal</h3>
+          <p>結合分裂互補與 60-30-10 法則演繹 Vintage / Y2K 配色，並延伸 Liquid Metal 液態金屬字體。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work04.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--butter-yellow);">Work 04</span>
+            <span class="work-cat">#策展與互動</span>
+          </div>
+          <h3>桃園演算室 TAOYUAN RE:CODE</h3>
+          <p>2026 台灣設計展實地觀展與 AI 對話分析，探索數據演算、循環材料與「碳排負重」互動體驗。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work05.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-pink);">Work 05</span>
+            <span class="work-cat">#Canva海報</span>
+          </div>
+          <h3>3D 黏土風格海報設計</h3>
+          <p>以統一的 3D 黏土質感與構圖邏輯，打造《Cooking Class》與《Happy Halloween》雙主題海報。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work06.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-pink);">Work 06</span>
+            <span class="work-cat">#臺北設計獎</span>
+          </div>
+          <h3>ANGELINA — Ballet in Typography</h3>
+          <p>分析 2026 臺北設計獎得獎作，將自身芭蕾興趣與字母圖像化結合，發展個人專屬海報企劃。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work07.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-mint);">Work 07</span>
+            <span class="work-cat">#未來時尚企劃</span>
+          </div>
+          <h3>AFTER THE WASTE 未來時裝</h3>
+          <p>以 2049 垃圾山為背景的實驗性高級時裝品牌企劃，結合粗獷主義排版與金點概念獎規劃。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work08.html" class="work-card">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--pastel-blue);">Work 08</span>
+            <span class="work-cat">#UI/UX網頁實戰</span>
+          </div>
+          <h3>個人網站誕生記</h3>
+          <p>從 Z 型動線、Soft Neo-Brutalism 風格建立到 GitHub Pages 免費上線與雙重副檔名 Debug 紀錄。</p>
+          <span class="work-link-pill" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+
+        <a href="./work09.html" class="work-card" style="background: var(--butter-yellow);">
+          <div class="work-card-top">
+            <span class="work-num" style="background: var(--accent-orange); color: #fff;">Work 09 期末</span>
+            <span class="work-cat">#策展式桌曆</span>
+          </div>
+          <h3>2027 世界節日冒險桌曆</h3>
+          <p>以「世界節日策展」為主題的 13 張 A5 知識桌曆，用蠟筆畫風與引線圖解環遊 12 國慶典。</p>
+          <span class="work-link-pill" style="background: #fff;" data-i18n="btn_read_work">閱讀完整筆記 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 活動桌曆展示區 -->
+    <section id="calendar" class="section-block">
+      <h2 class="section-title" data-i18n="cal_title">📅 活動桌曆｜2027 世界節日冒險</h2>
+      <p class="section-subtitle" data-i18n="cal_sub">點選月份切換瀏覽 13 張手繪蠟筆風桌曆圖卡（cal00.png ～ cal12.png），點擊圖片可放大欣賞細節</p>
+
+      <div class="calendar-showcase">
+        <div class="cal-pills" id="calPills"></div>
+
+        <div class="cal-stage">
+          <div class="cal-preview-box" onclick="openCalLightbox()">
+            <img id="calMainImg" src="./cal00.png" alt="2027 世界節日冒險桌曆封面">
+          </div>
+          <div class="cal-info">
+            <span class="cal-country" id="calCountry">🌍 2027 封面</span>
+            <h3 id="calTitle">World Festival Adventure</h3>
+            <ul class="cal-trivia" id="calTrivia"></ul>
+            <div class="cal-controls">
+              <button class="cal-btn" onclick="stepCal(-1)">← 上一頁</button>
+              <button class="cal-btn" onclick="stepCal(1)">下一頁 →</button>
+              <button class="cal-btn" onclick="openCalLightbox()">🔍 放大圖片</button>
+              <a href="./work09.html" class="cal-btn" style="background: var(--butter-yellow);">📖 創作企劃詳情</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-thumbs" id="calThumbs"></div>
+      </div>
+    </section>
+
     <!-- 日常記錄 (16:9 封面) -->
-    <section id="logs">
+    <section id="logs" class="section-block">
       <h2 class="section-title" data-i18n="logs_title">⭐ 日常記錄</h2>
       <div class="logs-grid">
-        
-        <!-- 卡片 1 -->
         <article class="log-card">
           <div class="cover-16-9">
             <img src="./cover1.jpg" alt="城市光影散步日誌" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #FFD6A5 0%, #FFB3C6 100%)';">
@@ -576,7 +1053,6 @@
           </div>
         </article>
 
-        <!-- 卡片 2 -->
         <article class="log-card">
           <div class="cover-16-9">
             <img src="./cover2.jpg" alt="週末咖啡廳配色收集冊" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #A8E6CF 0%, #B8E0FF 100%)';">
@@ -593,7 +1069,6 @@
             <button class="btn-card" onclick="openModal('log2')" data-i18n="btn_more">看看細節 →</button>
           </div>
         </article>
-
       </div>
     </section>
   </main>
@@ -603,9 +1078,9 @@
     <div class="container">
       <h2 style="font-size: 24px; font-weight: 900;" data-i18n="footer_title">💌 來找我玩！</h2>
       <div class="social-links">
-        <a href="mailto:hello@example.com" class="social-btn">Email</a>
-        <a href="https://instagram.com" target="_blank" class="social-btn">Instagram</a>
-        <a href="https://github.com" target="_blank" class="social-btn">GitHub</a>
+        <a href="mailto:angelinayenn.0526@gmail.com" class="social-btn">Gmail (angelinayenn.0526@gmail.com)</a>
+        <a href="https://www.instagram.com/angelina_0526/" target="_blank" rel="noopener" class="social-btn">Instagram (@Angelina_0526)</a>
+        <a href="https://github.com/112305067-design/angelina-web" target="_blank" rel="noopener" class="social-btn">GitHub</a>
       </div>
       <p class="copyright">© 2026 顏久勻 Angelina ✦ All rights reserved.</p>
     </div>
@@ -620,22 +1095,246 @@
     </div>
   </div>
 
-  <!-- 雙語切換與彈窗互動腳本 -->
+  <!-- 桌曆放大檢視 Lightbox -->
+  <div id="calLightbox" class="modal-overlay" onclick="closeCalLightbox(event)">
+    <button class="modal-close" style="position:fixed; top:20px; right:24px; width:44px; height:44px; font-size:18px;" onclick="closeCalLightbox(event, true)">✕</button>
+    <img id="calLightboxImg" class="lightbox-img" src="./cal00.png" alt="放大桌曆預覽">
+  </div>
+
+  <!-- 雙語切換、彈窗與活動桌曆互動腳本 -->
   <script>
+    const calendarData = [
+      {
+        file: "./cal00.png",
+        pill: "00 封面",
+        country: "🌍 2027 世界節日環",
+        title: "2027 World Festival Adventure",
+        trivia: [
+          "以「世界節日策展」為靈感，順時針環繞 12 個月節日代表圖示。",
+          "借代可愛的藍衣橘背包短尾矮袋鼠與棉花糖 Marsh 擔任環球旅人。",
+          "溫暖手繪蠟筆畫風搭配圓體字，展開一場跨年度的文化小旅行。"
+        ]
+      },
+      {
+        file: "./cal01.png",
+        pill: "01 一月",
+        country: "🇯🇵 2027・日本（1/1、1/11）",
+        title: "一月 JANUARY｜正月・鏡餅",
+        trivia: [
+          "01 頂端酸橙（代代柑）— 諧音「代々」，象徵家族世代延續。",
+          "02 雙層圓年糕 — 源自古代祭祀銅鏡，代表陰陽圓滿。",
+          "03 鏡開不用刀切 — 1/11 改用木槌敲開，寓意開啟好運。"
+        ]
+      },
+      {
+        file: "./cal02.png",
+        pill: "02 二月",
+        country: "🇮🇹 2027・義大利（2/9）",
+        title: "二月 FEBRUARY｜威尼斯嘉年華・鳥嘴面具",
+        trivia: [
+          "01 長鳥嘴空間 — 17 世紀醫生在嘴內塞薰衣草與香料過濾病氣。",
+          "02 水晶鏡片與長袍 — 搭配寬簷帽隔絕飛沫，演變成嘉年華經典造型。",
+          "03 打破階級的匿名文化 — 戴上面具隱藏貧富身分，全城平等狂歡。"
+        ]
+      },
+      {
+        file: "./cal03.png",
+        pill: "03 三月",
+        country: "🇮🇳 2027・印度（3/22）",
+        title: "三月 MARCH｜灑紅節・天然色粉",
+        trivia: [
+          "01 植物萃取色粉 — 傳統用薑黃、芙蓉與印楝葉研磨，具春季抗菌寓意。",
+          "02 色彩文化密碼 — 紅色象徵愛與生命、黃色代表繁榮、藍色致敬黑天神。",
+          "03 狂歡必喝香料奶 — 灑粉後喝加入杏仁、荳蔻與玫瑰花瓣的 Thandai 消暑。"
+        ]
+      },
+      {
+        file: "./cal04.png",
+        pill: "04 四月",
+        country: "🇳🇱 2027・荷蘭（4/27）",
+        title: "四月 APRIL｜國王節・橘色千層酥",
+        trivia: [
+          "01 全國變橘色的秘密 — 荷蘭國旗沒有橘色，橘色源自王室姓氏「奧蘭治」。",
+          "02 限定橘色千層酥 — 平常是粉紅糖霜，國王節換亮橘色且一壓就爆漿！",
+          "03 全國免稅自由市場 — 一年唯一免執照上街擺攤日，連小孩也能當老闆。"
+        ]
+      },
+      {
+        file: "./cal05.png",
+        pill: "05 五月",
+        country: "🇪🇬 2027・埃及（5/3）",
+        title: "五月 MAY｜聞風節・彩繪春蛋",
+        trivia: [
+          "01 傳承 4500 年的古節 — 源自古埃及「舍姆節」，慶祝尼羅河春風與豐收。",
+          "02 寫下願望的彩繪蛋 — 用洋蔥皮、洛神花天然染色，寫上心願掛窗邊祈福。",
+          "03 野餐主角「發酵鹹魚」— 必吃鹽漬灰鯔魚配青蔥與萵苣，延續法老時代飲食。"
+        ]
+      },
+      {
+        file: "./cal06.png",
+        pill: "06 六月",
+        country: "🇵🇪 2027・秘魯（6/24）",
+        title: "六月 JUNE｜印加太陽祭・黃金面具",
+        trivia: [
+          "01 南半球的冬至新年 — 6/24 正值南半球白晝最短的冬至，祈求太陽神回歸。",
+          "02 黃金是「太陽的汗水」— 古印加不把黃金當貨幣，而是象徵太陽能量的聖物。",
+          "03 傳統紫玉米釀飲 — 以安地斯紫玉米釀製 Chicha，用來敬獻太陽與大地之母。"
+        ]
+      },
+      {
+        file: "./cal07.png",
+        pill: "07 七月",
+        country: "🇺🇸 2027・美國（7/4）",
+        title: "七月 JULY｜獨立紀念日・星火煙火",
+        trivia: [
+          "01 金屬焰色反應 — 煙火靠金屬鹽發光：鍶鹽燒出紅色、鈉鹽黃色、銅鹽藍色。",
+          "02 建國元老的預言 — 1776 年亞當斯就寫信預言這天該以「篝火與煙火」慶祝。",
+          "03 獨立日與熱狗大賽 — 1916 年起紐約舉辦吃熱狗賽，成為美式國慶標配。"
+        ]
+      },
+      {
+        file: "./cal08.png",
+        pill: "08 八月",
+        country: "🇪🇸 2027・西班牙（8/25）",
+        title: "八月 AUGUST｜番茄大戰・梨形番茄",
+        trivia: [
+          "01 指定「梨形番茄」— 特選皮薄軟爛又偏酸的品種，互砸不易受傷也不浪費好番茄。",
+          "02 先捏爛＋搶火腿 — 丟擲前須先捏碎；且要爬上肥皂木桿搶下火腿才鳴槍開戰。",
+          "03 意外的天然清潔劑 — 消防車沖洗街道時，番茄檸檬酸反而把石板路洗得更亮白。"
+        ]
+      },
+      {
+        file: "./cal09.png",
+        pill: "09 九月",
+        country: "🇹🇼 2027・台灣（9/15）",
+        title: "九月 SEPTEMBER｜中秋節・木製餅模",
+        trivia: [
+          "01 餅模上的吉祥密碼 — 餅面雕花各有寓意：蝙蝠代表「福」、壽桃祈長壽、牡丹象徵富貴。",
+          "02 廣式月餅「回油」工藝 — 剛烤好偏乾硬，靜置 2～3 天讓油脂滲入餅皮才會油亮鬆軟。",
+          "03 台灣獨有烤肉儀式 — 1980 年代烤肉醬廣告大戰，意外讓中秋烤肉成為全民標配。"
+        ]
+      },
+      {
+        file: "./cal10.png",
+        pill: "10 十月",
+        country: "🇮🇪 2027・愛爾蘭（10/31）",
+        title: "十月 OCTOBER｜萬聖節・傑克南瓜燈",
+        trivia: [
+          "01 最初其實是「大頭菜」— 源自愛爾蘭薩溫節，當時歐洲沒南瓜而是用蕪菁刻鬼臉。",
+          "02 移民美洲後的變身 — 19 世紀愛爾蘭人移居北美，發現南瓜更大更好雕才改用。",
+          "03 炭火燈籠的由來 — 點燈模仿傳說提炭火的傑克，用來驅趕秋末遊蕩的孤魂。"
+        ]
+      },
+      {
+        file: "./cal11.png",
+        pill: "11 十一月",
+        country: "🇲🇽 2027・墨西哥（11/1–11/2）",
+        title: "十一月 NOVEMBER｜亡靈節・彩繪糖骷髏",
+        trivia: [
+          "01 引魂花「萬壽菊」— 耀眼的橘黃色與濃郁花香，能像燈塔般引導親人靈魂回家。",
+          "02 笑臉糖骷髏 — 白糖壓模配繽紛糖霜，展現「死亡是生命延續」的歡樂團聚觀。",
+          "03 鏤空剪紙旗幟 — 微風吹動薄紙 Papel Picado 時，代表親人的靈魂已來到現場。"
+        ]
+      },
+      {
+        file: "./cal12.png",
+        pill: "12 十二月",
+        country: "🇩🇪 2027・德國（12/25）",
+        title: "十二月 DECEMBER｜聖誕市集・熱紅酒",
+        trivia: [
+          "01 冬季暖身香料配方 — 紅酒加肉桂、八角、丁香與橙皮小火慢煮，流傳百年的禦寒飲品。",
+          "02 「押金制」紀念杯 — 買熱紅酒收杯子押金，每年各城出限定款，喝完可直接帶走收藏。",
+          "03 百年聖誕市集傳統 — 德國德勒斯登市集自 1434 年舉辦至今，最初方便市民冬前採買。"
+        ]
+      }
+    ];
+
+    let activeCalIdx = 0;
+
+    function initCalendar() {
+      const pillsWrap = document.getElementById('calPills');
+      const thumbsWrap = document.getElementById('calThumbs');
+      calendarData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'cal-pill' + (idx === 0 ? ' active' : '');
+        btn.textContent = item.pill;
+        btn.onclick = () => selectCal(idx);
+        pillsWrap.appendChild(btn);
+
+        const thumb = document.createElement('div');
+        thumb.className = 'cal-thumb' + (idx === 0 ? ' active' : '');
+        thumb.innerHTML = `<img src="${item.file}" alt="${item.pill}">`;
+        thumb.onclick = () => selectCal(idx);
+        thumbsWrap.appendChild(thumb);
+      });
+      selectCal(0);
+    }
+
+    function selectCal(idx) {
+      activeCalIdx = idx;
+      const item = calendarData[idx];
+      document.getElementById('calMainImg').src = item.file;
+      document.getElementById('calMainImg').alt = item.title;
+      document.getElementById('calCountry').textContent = item.country;
+      document.getElementById('calTitle').textContent = item.title;
+      document.getElementById('calTrivia').innerHTML = item.trivia.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('calLightboxImg').src = item.file;
+
+      document.querySelectorAll('.cal-pill').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.cal-thumb').forEach((el, i) => el.classList.toggle('active', i === idx));
+    }
+
+    function stepCal(delta) {
+      const next = (activeCalIdx + delta + calendarData.length) % calendarData.length;
+      selectCal(next);
+    }
+
+    function openCalLightbox() {
+      document.getElementById('calLightbox').classList.add('active');
+    }
+
+    function closeCalLightbox(event, force = false) {
+      if (force || event.target.id === 'calLightbox') {
+        document.getElementById('calLightbox').classList.remove('active');
+      }
+    }
+
+    initCalendar();
+
     const translations = {
       zh: {
         nav_about: "關於我",
+        nav_skills: "專長經歷",
+        nav_ai: "與AI共學",
+        nav_cal: "活動桌曆",
         nav_logs: "日常記錄",
         hero_badge: "✨ 歡迎來到我的小宇宙",
-        hero_subtitle: "一個大學生",
-        hero_desc: "這裡是記錄我大學生活、靈感碎片與各種好玩嘗試的小基地！喜歡用輕鬆的方式收集日常裡閃閃發光的瞬間。",
-        hero_cta: "往下看我的記錄 ↓",
+        hero_subtitle: "政大企管 × 廣告｜視覺傳達設計作品集",
+        hero_desc: "這裡是記錄我大學生活、視覺傳達設計課程「與 AI 共學」歷程，以及 2027 世界節日桌曆創作的小基地！喜歡用輕鬆好玩的方式把靈感變成作品。",
+        hero_cta: "探索與 AI 共學 ↓",
+        hero_cta_cal: "📅 瀏覽活動桌曆",
         about_title: "☁️ 關於我",
-        about_text: "哈囉！我是久勻（Angelina），目前是一位大學生。這個網站是我用來存放生活記錄與小靈感的秘密基地。平常喜歡到處走走拍照、觀察有趣的視覺設計，也喜歡記錄下生活中的各種小發現！",
-        tag_1: "📷 隨手拍",
-        tag_2: "🎨 視覺靈感",
-        tag_3: "☕ 咖啡廳探店",
-        tag_4: "🎵 音樂日常",
+        about_text: "哈囉！我是顏久勻（Angelina），目前就讀國立政治大學。這個網站是我存放設計作品、學習筆記與生活靈感的秘密基地。平常喜歡跳舞、到處走走拍照、觀察有趣的品牌視覺與配色，也喜歡和 AI 一起腦力激盪！",
+        tag_1: "🩰 跳舞與芭蕾",
+        tag_2: "🎨 視覺設計",
+        tag_3: "📷 隨手拍",
+        tag_4: "🤖 與 AI 共學",
+        tag_5: "☕ 咖啡廳探店",
+        skills_title: "🌟 專長與經歷",
+        skills_sub: "結合商業行銷、視覺設計與身體律動的多元探索",
+        sk1_title: "舞蹈與舞台表現",
+        sk1_desc: "熱愛跳舞與芭蕾舞韻律，透過肢體練習培養對節奏、空間構圖與動態美感的敏銳度，也成為個人海報創作《Ballet in Typography》的重要靈感。",
+        sk2_title: "視覺傳達與品牌設計",
+        sk2_desc: "熟悉品牌視覺 DNA 拆解、分裂互補與 60-30-10 配色法則，能運用 Canva 與 AI 工具完成海報編排、資訊圖卡與 A5 策展式桌曆設計。",
+        sk3_title: "數位創作與網頁實作",
+        sk3_desc: "運用 HTML / CSS / JavaScript 打造圓潤普普風個人網站，並透過 GitHub Pages 部署上線，建立從平面到數位互動的跨媒介能力。",
+        sk4_title: "企管 × 廣告跨領域背景",
+        sk4_desc: "在政治大學修習企業管理與廣告相關課程，擅長從品牌策略、受眾心理與社群傳播角度切入，思考「好看又有效」的設計方案。",
+        ai_title: "🤖 與 AI 共學｜視覺傳達設計",
+        ai_sub: "點擊任一張作業卡片，查看完整的 AI 對話重點整理、圖卡作品與學習心得（Work 01 ～ Work 09）",
+        btn_read_work: "閱讀完整筆記 →",
+        cal_title: "📅 活動桌曆｜2027 世界節日冒險",
+        cal_sub: "點選月份切換瀏覽 13 張手繪蠟筆風桌曆圖卡（cal00.png ～ cal12.png），點擊圖片可放大欣賞細節",
         logs_title: "⭐ 日常記錄",
         log1_cat: "#日常攝影",
         log1_title: "城市光影散步日誌",
@@ -650,17 +1349,37 @@
       },
       en: {
         nav_about: "About",
+        nav_skills: "Skills",
+        nav_ai: "AI Learning",
+        nav_cal: "Calendar",
         nav_logs: "My Logs",
         hero_badge: "✨ Welcome to my little universe",
-        hero_subtitle: "A University Student",
-        hero_desc: "A cozy little space documenting my university life, creative sparks, and fun everyday experiments. I love capturing sparkling moments in ordinary life in a playful way.",
-        hero_cta: "Explore My Logs ↓",
+        hero_subtitle: "NCCU Business & Advertising | Visual Design Portfolio",
+        hero_desc: "A cozy playground documenting my university life, Visual Communication Design coursework with AI, and my 2027 World Festival Adventure desk calendar.",
+        hero_cta: "Explore AI Works ↓",
+        hero_cta_cal: "📅 View 2027 Calendar",
         about_title: "☁️ About Me",
-        about_text: "Hi! I'm Angelina, currently a university student. This website is my personal playground for keeping life logs and visual inspirations. I love casual street photography, observing playful designs, and collecting little joys!",
-        tag_1: "📷 Photography",
+        about_text: "Hi! I'm Angelina Yen, a student at National Chengchi University. This website is my personal space for design projects, study notes, and everyday inspirations. I love dancing, street photography, observing brand visuals, and brainstorming with AI!",
+        tag_1: "🩰 Dance & Ballet",
         tag_2: "🎨 Visual Design",
-        tag_3: "☕ Cafe Hopping",
-        tag_4: "🎵 Music",
+        tag_3: "📷 Photography",
+        tag_4: "🤖 Learning with AI",
+        tag_5: "☕ Cafe Hopping",
+        skills_title: "🌟 Skills & Experience",
+        skills_sub: "Bridging business strategy, visual storytelling, and movement",
+        sk1_title: "Dance & Stage Expression",
+        sk1_desc: "Passionate about dance and ballet, cultivating sensitivity to rhythm, spatial composition, and dynamic aesthetics—inspiring my 'Ballet in Typography' poster series.",
+        sk2_title: "Visual Communication & Branding",
+        sk2_desc: "Skilled in brand DNA analysis, split-complementary & 60-30-10 color systems, Canva poster design, infographics, and curated A5 desk calendars.",
+        sk3_title: "Digital Creation & Web Dev",
+        sk3_desc: "Built this Soft Neo-Brutalism personal site with HTML, CSS, and JavaScript, deployed live on GitHub Pages.",
+        sk4_title: "Business × Advertising Background",
+        sk4_desc: "Studying Business Administration and Advertising at NCCU, approaching design through brand strategy, audience psychology, and social communication.",
+        ai_title: "🤖 Learning with AI｜Visual Design Works",
+        ai_sub: "Click any card to read the full AI dialogue summary, infographics, and reflections (Work 01 – Work 09)",
+        btn_read_work: "Read Full Notes →",
+        cal_title: "📅 2027 Desk Calendar｜World Festival Adventure",
+        cal_sub: "Select a month to browse all 13 crayon-style illustrations (cal00.png – cal12.png), or click the image to zoom in",
         logs_title: "⭐ My Logs",
         log1_cat: "#Photography",
         log1_title: "City Light & Shadow Walk",
